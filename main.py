@@ -6,9 +6,9 @@ connection_success = False
 
 try:
     connecction = requests.get(address, timeout=timeout)
-    data = connecction.json()
     api_answer = connecction.status_code
     if api_answer == 200:
+        data = connecction.json()
         connection_success = True
         offers = data["data"]
         n = 0
@@ -19,6 +19,21 @@ try:
             print(f"{offers[n]['location']}")
             print("-----------------------------------")
             n+=1
+
+        print("\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+        languages = ["Python", "Java"]
+        
+        for language in languages:
+            appears = 0
+            for offer in offers:
+                if language in offer['description']:
+                    appears+=1
+            if appears>0:
+                print(f"{language}: {appears} of {len(offers)}")
+            else:
+                print (f"{language} not requested")
+        print("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+        
     elif api_answer == 429:
         print ("Too much requests")
     elif api_answer == 500:
