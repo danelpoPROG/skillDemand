@@ -1,4 +1,5 @@
 import requests
+import re
 
 timeout = 10
 address = "https://www.arbeitnow.com/api/job-board-api"
@@ -21,17 +22,18 @@ try:
             n+=1
 
         print("\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")
-        languages = ["Python", "Java"]
+        languages = {"SQL":0, "Python":0, "Java":0, "JavaScript":0, "TypeScript":0, "PHP":0, "C++":0}
         
         for language in languages:
-            appears = 0
             for offer in offers:
-                if language in offer['description']:
-                    appears+=1
-            if appears>0:
-                print(f"{language}: {appears} of {len(offers)}")
-            else:
-                print (f"{language} not requested")
+                if re.search(rf"\b{re.escape(language)}(?!\w)", offer['description']):
+                    languages[language]+=1
+        for language in sorted(languages, key=languages.get, reverse=True):
+                percent = (languages[language]*100)/len(offers)
+                if not languages[language] == 0:
+                    print(f"{language}: appears in {percent:.1f}% of the offers")
+                else:
+                    print (f"{language} not requested")
         print("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")
         
     elif api_answer == 429:
