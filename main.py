@@ -3,6 +3,7 @@ from src.connector import *
 from src.stats import *
 from src.db import *
 from src.config import *
+from src.filters import *
 
 timeout = 10
 address = "https://www.arbeitnow.com/api/job-board-api"
@@ -20,13 +21,17 @@ if offers:
     if database: 
         keep_offers(database,offers)
         saved_offers = load_offers(database)
-        print (f"There is a total of {len(saved_offers)} total offers")
+        keywords = config["keywords"]
+        filtered_offers = filter_offers(saved_offers, keywords, "title")
+        print (f"Total tech offers: {len(filtered_offers)}")
 
-        analyze_demand(saved_offers,languages)
-        print_ranking(saved_offers, languages)
+        analyze_demand(filtered_offers,languages)
+        print_ranking(filtered_offers, languages)
 
-
-
-
-
- 
+        country = config["country"]
+        country_synonyms= config["countries"][country]
+        filtered_offers = filter_offers(filtered_offers,country_synonyms,"location")
+        print(f"Tech offers in {country}: {len(filtered_offers)}")
+        reset_values(languages)
+        analyze_demand(filtered_offers,languages)
+        print_ranking(filtered_offers, languages)
