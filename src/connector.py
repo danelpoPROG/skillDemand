@@ -1,10 +1,10 @@
 import requests
+import time
 def api_connection(address, timeout):
    try:
         connection = requests.get(address, timeout=timeout)
         api_answer = connection.status_code
         if api_answer == 200:
-            print("Success") 
             return connection
         elif api_answer == 429:
             print ("Too many requests")
@@ -25,7 +25,16 @@ def api_connection(address, timeout):
         print("Could not connect") 
         return None
 
-def fetch_offers(connection):
-    data = connection.json()
-    offers = data["data"]
+def fetch_offers(address, timeout, max_pages):
+    offers = []
+    for page in range(max_pages):
+        connection = api_connection (address, timeout)
+        if connection is None:
+            break
+        data = connection.json()
+        offers.extend(data["data"])
+        address = data['links']['next']
+        if address is None:
+            break
+        time.sleep(1)
     return offers
