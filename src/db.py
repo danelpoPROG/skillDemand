@@ -1,7 +1,8 @@
 import sqlite3
-def create_database(path):
+def create_database(path): 
     try:
         database= sqlite3.connect(path)
+        database.row_factory = sqlite3.Row
         database.execute("""
             CREATE TABLE IF NOT EXISTS offers(
                 slug TEXT PRIMARY KEY,
@@ -18,7 +19,7 @@ def create_database(path):
         print(f"Database error: {error}")
         return None
 
-def save_offers(database, offers):
+def keep_offers(database, offers):  
     for offer in offers:
         database.execute(
             "INSERT OR IGNORE INTO offers VALUES (?,?,?,?,?,?)",
@@ -26,8 +27,8 @@ def save_offers(database, offers):
         )
     database.commit()
 
-def count_offers(database):
+def load_offers(database):
     total_offers = database.execute(
-        "SELECT COUNT(*) FROM offers"
+        "SELECT * FROM offers"
     )
-    return total_offers.fetchone()[0]
+    return total_offers.fetchall()
