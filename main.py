@@ -4,11 +4,14 @@ from src.stats import *
 from src.db import *
 from src.config import *
 from src.filters import *
+from src.charts import *
 
 timeout = 10
 address = "https://www.arbeitnow.com/api/job-board-api"
-db_path = "skill_demand.db"
 max_pages = 5
+
+db_path = "skill_demand.db"
+
 json_path = "config.json"
 
 offers = fetch_offers(address, timeout, max_pages)
@@ -24,9 +27,9 @@ if offers:
         keywords = config["keywords"]
         filtered_offers = filter_offers(saved_offers, keywords, "title")
         print (f"Total tech offers: {len(filtered_offers)}")
-
         analyze_demand(filtered_offers,languages)
         print_ranking(filtered_offers, languages)
+        draw_stats(filtered_offers, languages, "Tech Demand in Europe","ranking_europe.png" )
 
         country = config["country"]
         country_synonyms= config["countries"][country]
@@ -35,3 +38,4 @@ if offers:
         reset_values(languages)
         analyze_demand(filtered_offers,languages)
         print_ranking(filtered_offers, languages)
+        draw_stats(filtered_offers, languages, f"Tech Demand in {country}",f"ranking_{country}.png" )
