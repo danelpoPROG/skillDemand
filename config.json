@@ -1,7 +1,6 @@
 {
     "languages": ["SQL", "Python", "Java", "JavaScript", "TypeScript", "PHP", "C++"],
     "keywords": ["software", "developer", "entwickler", "data", "devops", "backend", "frontend", "ai engineer", "cloud"],
-    "country":"Switzerland",
     "countries": { "Germany": ["germany", "deutschland", "berlin", "munich", "hamburg", "frankfurt", "nuremberg"], 
                 "Netherlands": ["netherlands", "nederland", "amsterdam", "utrecht", "den haag"], 
                 "Switzerland": ["switzerland", "schweiz", "zurich", "zürich", "bern", "lausanne", "geneva"], 

@@ -1,3 +1,16 @@
+import re
+
+def reset_values(field):
+    for f in field:
+        field[f]=0
+
+def analyze_demand(offers, languages):
+    reset_values(languages)
+    for language in languages:
+        for offer in offers:
+            if re.search(rf"\b{re.escape(language)}(?!\w)", offer['description']):
+                languages[language]+=1
+
 def print_ranking(offers, languages):
     print("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")
     for language in sorted(languages, key=languages.get, reverse=True):
