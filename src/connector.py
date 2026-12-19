@@ -24,17 +24,3 @@ def api_connection(address, timeout):
    except requests.exceptions.ConnectionError:
         print("Could not connect") 
         return None
-
-def fetch_offers(address, timeout, max_pages):
-    offers = []
-    for page in range(max_pages):
-        connection = api_connection (address, timeout)
-        if connection is None:
-            break
-        data = connection.json()
-        offers.extend(data["data"])
-        address = data['links']['next']
-        if address is None:
-            break
-        time.sleep(1)
-    return offers

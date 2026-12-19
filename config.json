@@ -5,5 +5,9 @@
                 "Netherlands": ["netherlands", "nederland", "amsterdam", "utrecht", "den haag"], 
                 "Switzerland": ["switzerland", "schweiz", "zurich", "zürich", "bern", "lausanne", "geneva"], 
                 "France": ["france", "paris", "nantes", "lyon", "bordeaux"], 
-                "United Kingdom": ["united kingdom", "uk", "london", "bristol", "cardiff"] }
+                "United Kingdom": ["united kingdom", "uk", "london", "bristol", "cardiff", "britain"],
+                "Ireland": ["ireland", "dublin", "cork", "galway", "irish", "irishland", "limerick"] },
+    "companies": ["proton", "scandit", "onrunning", "stripe", "intercom", "mongodb", "toast", "datadog",
+                   "elastic", "okta", "gitlab", "twilio", "tines", "flipdish", "squarespace", "learnupon", 
+                   "adyen", "databricks", "imc", "flowtraders", "catawiki"]
 }
