@@ -7,7 +7,7 @@ def filter_offers(saved_offers, words, field):
                 break
     return filtered_offers
 
-def get_europe_countries (offer, config):
+def get_europe_countries (config):
     europe_countries=[]
     for country in config["countries"]:
         europe_countries.extend(config["countries"][country])

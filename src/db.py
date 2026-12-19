@@ -28,7 +28,11 @@ def keep_offers(database, offers):
     database.commit()
 
 def load_offers(database):
-    total_offers = database.execute(
-        "SELECT * FROM offers"
-    )
+    total_offers = database.execute("""
+        SELECT slug, title, company_name,
+               GROUP_CONCAT(location, '; ') AS location,
+               description, url
+        FROM offers
+        GROUP BY title, company_name
+    """)
     return total_offers.fetchall()

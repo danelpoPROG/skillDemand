@@ -1,5 +1,4 @@
 import requests
-import time
 def api_connection(address, timeout):
    try:
         connection = requests.get(address, timeout=timeout)
