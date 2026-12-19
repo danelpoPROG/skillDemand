@@ -4,7 +4,7 @@ from src.config import *
 from src.filters import *
 from src.charts import *
 from src.menu import *
-from src.arebitnow import *
+from src.arbeitnow import *
 from src.greenhouse import *
 from concurrent.futures import ThreadPoolExecutor
 
@@ -40,7 +40,7 @@ if database:
     saved_offers = load_offers(database)
     keywords = config["keywords"]
     tech_offers = filter_offers(saved_offers, keywords, "title") 
-    europe_countries = get_europe_countries(saved_offers, config)
+    europe_countries = get_europe_countries(config)
     european_tech_offers = filter_offers(tech_offers, europe_countries, "location")
     print (f"Total tech offers: {len(european_tech_offers)}")
     analyze_demand(european_tech_offers,languages)
