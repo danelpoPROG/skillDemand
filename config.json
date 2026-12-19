@@ -1,9 +1,9 @@
 {
     "languages": ["SQL", "Python", "Java", "JavaScript", "TypeScript", "PHP", "C++"],
     "keywords": ["software", "developer", "entwickler", "data", "devops", "backend", "frontend", "ai engineer", "cloud"],
-    "countries": { "Germany": ["germany", "deutschland", "berlin", "munich", "hamburg", "frankfurt", "nuremberg"], 
+    "countries": { "Germany": ["germany", "deutschland", "berlin", "munich", "hamburg", "frankfurt", "nuremberg", "münchen", "köln", "cologne", "stuttgart", "düsseldorf" ], 
                 "Netherlands": ["netherlands", "nederland", "amsterdam", "utrecht", "den haag"], 
-                "Switzerland": ["switzerland", "schweiz", "zurich", "zürich", "bern", "lausanne", "geneva"], 
+                "Switzerland": ["switzerland", "schweiz", "zurich", "zürich", "bern", "lausanne", "geneva", "lucerne", "zug"], 
                 "France": ["france", "paris", "nantes", "lyon", "bordeaux"], 
                 "United Kingdom": ["united kingdom", "uk", "london", "bristol", "cardiff", "britain"],
                 "Ireland": ["ireland", "dublin", "cork", "galway", "irish", "irishland", "limerick"] },

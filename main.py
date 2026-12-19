@@ -25,7 +25,7 @@ if not ar_offers and not gr_offers:
 languages = {}
 for language in config["languages"]:
     languages[language]=0
-    
+
 database = create_database(db_path)
 if database: 
     if ar_offers:
@@ -34,17 +34,19 @@ if database:
         keep_offers (database, gr_offers)
     saved_offers = load_offers(database)
     keywords = config["keywords"]
-    filtered_offers = filter_offers(saved_offers, keywords, "title")
-    print (f"Total tech offers: {len(filtered_offers)}")
-    analyze_demand(filtered_offers,languages)
-    print_ranking(filtered_offers, languages)
-    draw_stats(filtered_offers, languages, "Tech Demand in Europe","ranking_Europe.png" )
+    tech_offers = filter_offers(saved_offers, keywords, "title") 
+    europe_countries = get_europe_countries(saved_offers, config)
+    european_tech_offers = filter_offers(tech_offers, europe_countries, "location")
+    print (f"Total tech offers: {len(european_tech_offers)}")
+    analyze_demand(european_tech_offers,languages)
+    print_ranking(european_tech_offers, languages)
+    draw_stats(european_tech_offers, languages, "Tech Demand in Europe","ranking_Europe.png" )
 
     country_user = ask_country(config)
     country_synonyms= config["countries"][country_user]
-    filtered_offers = filter_offers(filtered_offers,country_synonyms,"location")
-    print(f"Tech offers in {country_user}: {len(filtered_offers)}")
-    analyze_demand(filtered_offers,languages)
-    print_ranking(filtered_offers, languages)
+    user_country_offers = filter_offers(european_tech_offers,country_synonyms,"location")
+    print(f"Tech offers in {country_user}: {len(user_country_offers)}")
+    analyze_demand(user_country_offers,languages)
+    print_ranking(user_country_offers, languages)
     file_name =  country_user.replace(" ","_")
-    draw_stats(filtered_offers, languages, f"Tech Demand in {country_user}",f"ranking_{file_name}.png" )
+    draw_stats(user_country_offers, languages, f"Tech Demand in {country_user}",f"ranking_{file_name}.png" )
