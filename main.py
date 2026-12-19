@@ -6,6 +6,7 @@ from src.charts import *
 from src.menu import *
 from src.arebitnow import *
 from src.greenhouse import *
+from concurrent.futures import ThreadPoolExecutor
 
 timeout = 10
 arbeitnow_address = "https://www.arbeitnow.com/api/job-board-api"
@@ -17,8 +18,12 @@ db_path = "skill_demand.db"
 json_path = "config.json"
 
 config = load_config(json_path)
-ar_offers = ar_fetch_offers(arbeitnow_address, timeout, max_pages)
-gr_offers = gr_fetch_offers(greenhouse_address, timeout, config)
+with ThreadPoolExecutor() as executor:
+    ar_offers_task = executor.submit(ar_fetch_offers, arbeitnow_address, timeout, max_pages)
+    gr_offers_task = executor.submit(gr_fetch_offers, greenhouse_address, timeout, config)
+ar_offers = ar_offers_task.result()
+gr_offers = gr_offers_task.result()
+
 if not ar_offers and not gr_offers:
     print("Could not use the API for new offers, lets continue with the ones already saved")
 

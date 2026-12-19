@@ -1,4 +1,3 @@
-import time
 from src.connector import api_connection
 def gr_fetch_offers(address, timeout, config):
     offers = []
@@ -18,5 +17,4 @@ def gr_fetch_offers(address, timeout, config):
                  "url": job["absolute_url"]
                 }
             offers.append(offer)
-        time.sleep(1)
     return offers
