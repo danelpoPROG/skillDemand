@@ -1,0 +1,11 @@
+.git
+.venv
+.vscode
+**/__pycache__
+**/.DS_Store
+*.db
+*.png
+docs
+challenges.txt
+CLAUDE.md
+data

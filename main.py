@@ -7,13 +7,14 @@ from src.menu import *
 from src.arbeitnow import *
 from src.greenhouse import *
 from concurrent.futures import ThreadPoolExecutor
+import os
 
 timeout = 10
 arbeitnow_address = "https://www.arbeitnow.com/api/job-board-api"
 greenhouse_address = "https://boards-api.greenhouse.io/v1/boards/COMPANY/jobs?content=true"
 max_pages = 5
 
-db_path = "skill_demand.db"
+db_path = "data/skill_demand.db"
 
 json_path = "config.json"
 
@@ -31,6 +32,7 @@ languages = {}
 for language in config["languages"]:
     languages[language]=0
 
+os.makedirs("data", exist_ok=True)
 database = create_database(db_path)
 if database: 
     if ar_offers:

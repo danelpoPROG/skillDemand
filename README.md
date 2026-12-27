@@ -36,7 +36,11 @@ For me, the answer is clear: Python leads the current market in Europe, although
 
 ## HOW TO RUN IT
 
-You need Python 3 (I use 3.14). No API keys are required.
+No API keys are required. You can run it with Python or with Docker.
+
+### With Python
+
+You need Python 3 (I use 3.14).
 
 ```bash
 git clone https://github.com/danelpoPROG/skillDemand.git
@@ -49,7 +53,24 @@ python main.py
 
 On Windows, activate the environment with `.venv\Scripts\activate`.
 
-The charts are saved as `.png` files in the project folder. Your numbers will be different from mine, because the offers change every day and I may have stored in my database some offers that are not available anymore.
+The charts are saved as `.png` files in the project folder.
+
+### With Docker
+
+You only need [Docker](https://www.docker.com/products/docker-desktop/), which already includes Python and the libraries.
+
+```bash
+git clone https://github.com/danelpoPROG/skillDemand.git
+cd skillDemand
+docker build -t skilldemand .
+docker run -it -v "$(pwd)/data:/app/data" skilldemand
+```
+
+`-it` lets you type the country, and `-v` keeps the database in the `data` folder, so the offers you collect are not lost when the container stops. On Windows (PowerShell), write `${PWD}` instead of `$(pwd)`.
+
+For now, the charts stay inside the container, so use the Python option if you want the `.png` files.
+
+Your numbers will be different from mine, because the offers change every day and I may have stored in my database some offers that are not available anymore.
 
 ## LIMITATIONS
 
