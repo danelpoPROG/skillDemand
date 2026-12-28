@@ -15,6 +15,7 @@ greenhouse_address = "https://boards-api.greenhouse.io/v1/boards/COMPANY/jobs?co
 max_pages = 5
 
 db_path = "data/skill_demand.db"
+charts_folder = "data/charts"
 
 json_path = "config.json"
 
@@ -32,7 +33,7 @@ languages = {}
 for language in config["languages"]:
     languages[language]=0
 
-os.makedirs("data", exist_ok=True)
+os.makedirs(charts_folder, exist_ok=True)
 database = create_database(db_path)
 if database: 
     if ar_offers:
@@ -47,7 +48,7 @@ if database:
     print (f"Total tech offers: {len(european_tech_offers)}")
     analyze_demand(european_tech_offers,languages)
     print_ranking(european_tech_offers, languages)
-    draw_stats(european_tech_offers, languages, "Tech Demand in Europe","ranking_Europe.png" )
+    draw_stats(european_tech_offers, languages, "Tech Demand in Europe",f"{charts_folder}/ranking_Europe.png" )
 
     country_user = ask_country(config)
     country_synonyms= config["countries"][country_user]
@@ -56,4 +57,4 @@ if database:
     analyze_demand(user_country_offers,languages)
     print_ranking(user_country_offers, languages)
     file_name =  country_user.replace(" ","_")
-    draw_stats(user_country_offers, languages, f"Tech Demand in {country_user}",f"ranking_{file_name}.png" )
+    draw_stats(user_country_offers, languages, f"Tech Demand in {country_user}",f"{charts_folder}/ranking_{file_name}.png" )

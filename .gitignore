@@ -6,3 +6,4 @@ __pycache__/
 *.png
 !docs/*.png
 challenges.txt
+terminal.txt

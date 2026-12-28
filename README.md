@@ -20,17 +20,17 @@ The languages, countries and companies are in `config.json`, so you can change t
 
 ## RESULTS
 
-Data from 19 December 2026, with 651 tech offers in Europe:
+Data from 28 December 2026, with 865 tech offers in Europe (74 of them in Ireland):
 
 | Language | Europe | Ireland |
 |---|---|---|
-| Python | 37.9% | 13.0% |
-| Java | 22.0% | 58.0% |
-| SQL | 21.0% | 4.3% |
-| C++ | 12.6% | 13.0% |
-| TypeScript | 12.6% | 11.6% |
-| JavaScript | 7.1% | 7.2% |
-| PHP | 2.3% | 0.0% |
+| Python | 37.6% | 13.5% |
+| SQL | 21.4% | 6.8% |
+| Java | 20.7% | 58.1% |
+| TypeScript | 13.4% | 14.9% |
+| C++ | 12.3% | 14.9% |
+| JavaScript | 8.8% | 18.9% |
+| PHP | 2.1% | 0.0% |
 
 For me, the answer is clear: Python leads the current market in Europe, although in some countries, like Ireland, Java is ahead.
 
@@ -53,7 +53,7 @@ python main.py
 
 On Windows, activate the environment with `.venv\Scripts\activate`.
 
-The charts are saved as `.png` files in the project folder.
+The charts are saved as `.png` files in the `data/charts` folder.
 
 ### With Docker
 
@@ -63,17 +63,31 @@ You only need [Docker](https://www.docker.com/products/docker-desktop/), which a
 git clone https://github.com/danelpoPROG/skillDemand.git
 cd skillDemand
 docker build -t skilldemand .
-docker run -it -v "$(pwd)/data:/app/data" skilldemand
+docker run -it --rm -v "$(pwd)/data:/app/data" skilldemand
 ```
 
-`-it` lets you type the country, and `-v` keeps the database in the `data` folder, so the offers you collect are not lost when the container stops. On Windows (PowerShell), write `${PWD}` instead of `$(pwd)`.
-
-For now, the charts stay inside the container, so use the Python option if you want the `.png` files.
+`-it` lets you type the country, `--rm` deletes the container when it finishes, and `-v` keeps the database and the charts in your `data` folder, so they are not lost when the container stops. On Windows (PowerShell), write `${PWD}` instead of `$(pwd)`.
 
 Your numbers will be different from mine, because the offers change every day and I may have stored in my database some offers that are not available anymore.
+
+## TESTS
+
+The tests check the parts of the code that could break without anyone noticing. They use made-up data, so they do not need internet and do not touch your database.
+
+- `analyze_demand`: "JavaScript" does not count as "Java", and the counters start from zero every time.
+- `filter_offers`: keywords are found in upper or lower case, and an offer with two keywords is kept only once.
+- `keep_offers` and `load_offers`: a repeated offer is saved only once, and the same job in two cities becomes one offer with both locations. They use a temporary SQLite database in memory.
+- `api_connection`: it returns the response with code 200, and `None` with 404, 429, 500, any other code, a timeout or a connection error. `requests.get` is replaced by a mock, so no real requests are made.
+
+To run them, with the environment activated:
+
+```bash
+pip install pytest
+python -m pytest
+```
 
 ## LIMITATIONS
 
 - "Europe" means the 23 countries in `config.json`. Some of them have very few tech offers, or none at all, so their results are not reliable.
-- Greenhouse only gives offers company by company, so the results depend on the 21 companies I chose. In Ireland, 49 of the 69 offers come from just three of them: Toast, MongoDB and Elastic.
+- Greenhouse only gives offers company by company, so the results depend on the 21 companies I chose. In Ireland, 51 of the 74 offers come from just three of them: Toast, MongoDB and Elastic.
 - An offer counts as tech if its title contains certain keywords, so some offers may be missed.
