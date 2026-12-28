@@ -8,7 +8,7 @@ def analyze_demand(offers, languages):
     reset_values(languages)
     for language in languages:
         for offer in offers:
-            if re.search(rf"\b{re.escape(language)}(?!\w)", offer['description']):
+            if re.search(rf"\b{re.escape(language.lower())}(?!\w)", offer['description'].lower()):
                 languages[language]+=1
 
 def print_ranking(offers, languages):
