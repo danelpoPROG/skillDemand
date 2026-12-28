@@ -9,3 +9,5 @@ docs
 challenges.txt
 CLAUDE.md
 data
+tests
+.pytest_cache
