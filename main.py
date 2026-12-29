@@ -43,10 +43,10 @@ if database:
     saved_offers = load_offers(database)
     keywords = config["keywords"]
     blocklist = config["blocklist"]
-    tech_offers = filter_offers(saved_offers, keywords, "title") 
+    tech_offers = filter_offers_title(saved_offers, keywords) 
     tech_offers = exclude_offers(tech_offers, blocklist, "title")
     europe_countries = get_europe_countries(config)
-    european_tech_offers = filter_offers(tech_offers, europe_countries, "location")
+    european_tech_offers = filter_offers_location(tech_offers, europe_countries)
     print (f"Total tech offers: {len(european_tech_offers)}")
     analyze_demand(european_tech_offers,languages)
     print_ranking(european_tech_offers, languages)
@@ -54,7 +54,7 @@ if database:
 
     country_user = ask_country(config)
     country_synonyms= config["countries"][country_user]
-    user_country_offers = filter_offers(european_tech_offers,country_synonyms,"location")
+    user_country_offers = filter_offers_location(european_tech_offers,country_synonyms)
     print(f"Tech offers in {country_user}: {len(user_country_offers)}")
     analyze_demand(user_country_offers,languages)
     print_ranking(user_country_offers, languages)

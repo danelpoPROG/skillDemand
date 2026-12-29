@@ -1,8 +1,19 @@
-def filter_offers(saved_offers, words, field):
+import re
+
+def filter_offers_title(saved_offers, words):
     filtered_offers = []
     for offer in saved_offers:
         for keyword in words:
-            if keyword in offer[field].lower():
+            if keyword in offer["title"].lower():
+                filtered_offers.append(offer)
+                break
+    return filtered_offers
+
+def filter_offers_location(saved_offers, words):
+    filtered_offers = []
+    for offer in saved_offers:
+        for location in words:
+            if re.search(rf"\b{re.escape(location.lower())}(?!\w)", offer["location"].lower()):
                 filtered_offers.append(offer)
                 break
     return filtered_offers
