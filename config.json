@@ -1,7 +1,10 @@
 {
     "languages": ["SQL", "Python", "Java", "JavaScript", "TypeScript", "PHP", "C++"],
-    "keywords": ["software", "developer", "entwickler", "data", "devops", "backend", "frontend", "ai engineer", "cloud"],
-    "countries": { "Germany": ["germany", "deutschland", "berlin", "munich", "hamburg", "frankfurt", "nuremberg", "münchen", "köln", "cologne", "stuttgart", "düsseldorf" ], 
+    "keywords": ["software", "developer", "entwickler", "data", "devops", "backend", "frontend", "ai engineer", "cloud", "security", "machine learning", 
+                "site reliability", "infrastructure", "full stack", "fullstack"],
+    "blocklist":["business developer", "account manager", "recruiter", "account executive", "business development", "sales"],
+    "countries": { "Germany": ["germany", "deutschland", "berlin", "munich", "hamburg", "frankfurt", "nuremberg", "münchen", "köln", "cologne", 
+                "stuttgart", "düsseldorf" ], 
                 "Netherlands": ["netherlands", "nederland", "amsterdam", "utrecht", "den haag"], 
                 "Switzerland": ["switzerland", "schweiz", "zurich", "zürich", "bern", "lausanne", "geneva", "lucerne", "zug"], 
                 "France": ["france", "paris", "nantes", "lyon", "bordeaux"], 

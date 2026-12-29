@@ -42,7 +42,9 @@ if database:
         keep_offers (database, gr_offers)
     saved_offers = load_offers(database)
     keywords = config["keywords"]
+    blocklist = config["blocklist"]
     tech_offers = filter_offers(saved_offers, keywords, "title") 
+    tech_offers = exclude_offers(tech_offers, blocklist, "title")
     europe_countries = get_europe_countries(config)
     european_tech_offers = filter_offers(tech_offers, europe_countries, "location")
     print (f"Total tech offers: {len(european_tech_offers)}")
