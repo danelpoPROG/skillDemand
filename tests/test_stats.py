@@ -13,7 +13,7 @@ def test_analyze_demand():
                 "Python": ["python"],
                 "SQL": ["sql", "postgresql", "postgres", "mysql"],
                 "C++": ["c++"]}
-    languages = create_language_stats(synonyms)
+    languages = create_skill_stats(synonyms)
     for language in languages:
         languages[language]+=1
     analyze_demand(offers, languages, synonyms)
