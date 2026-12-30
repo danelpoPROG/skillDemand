@@ -29,9 +29,7 @@ gr_offers = gr_offers_task.result()
 if not ar_offers and not gr_offers:
     print("Could not use the API for new offers, lets continue with the ones already saved")
 
-languages = {}
-for language in config["languages"]:
-    languages[language]=0
+languages = create_language_stats(config["languages"])
 
 os.makedirs(charts_folder, exist_ok=True)
 database = create_database(db_path)
@@ -48,7 +46,7 @@ if database:
     europe_countries = get_europe_countries(config)
     european_tech_offers = filter_offers_location(tech_offers, europe_countries)
     print (f"Total tech offers: {len(european_tech_offers)}")
-    analyze_demand(european_tech_offers,languages)
+    analyze_demand(european_tech_offers,languages, config["languages"])
     print_ranking(european_tech_offers, languages)
     draw_stats(european_tech_offers, languages, "Tech Demand in Europe",f"{charts_folder}/ranking_Europe.png" )
 
@@ -56,7 +54,7 @@ if database:
     country_synonyms= config["countries"][country_user]
     user_country_offers = filter_offers_location(european_tech_offers,country_synonyms)
     print(f"Tech offers in {country_user}: {len(user_country_offers)}")
-    analyze_demand(user_country_offers,languages)
+    analyze_demand(user_country_offers,languages, config["languages"])
     print_ranking(user_country_offers, languages)
     file_name =  country_user.replace(" ","_")
     draw_stats(user_country_offers, languages, f"Tech Demand in {country_user}",f"{charts_folder}/ranking_{file_name}.png" )

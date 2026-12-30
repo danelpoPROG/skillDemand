@@ -1,5 +1,11 @@
 {
-    "languages": ["SQL", "Python", "Java", "JavaScript", "TypeScript", "PHP", "C++"],
+    "languages": { "SQL": ["sql", "postgresql", "postgres", "mysql"],
+                "Python": ["python"],
+                "Java": ["java"],
+                "JavaScript": ["javascript"],
+                "TypeScript": ["typescript"],
+                "PHP": ["php"],
+                "C++": ["c++"]},
     "keywords": ["software", "developer", "entwickler", "data", "devops", "backend", "frontend", "ai engineer", "cloud", "security", "machine learning", 
                 "site reliability", "infrastructure", "full stack", "fullstack"],
     "blocklist":["business developer", "account manager", "recruiter", "account executive", "business development", "sales"],

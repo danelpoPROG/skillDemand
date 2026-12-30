@@ -12,7 +12,7 @@ I am tired of seeing so many videos about technologies that are supposed to chan
 
 1. **Collects** job offers from two APIs, [Arbeitnow](https://www.arbeitnow.com) and [Greenhouse](https://www.greenhouse.com), requesting both in parallel to save time.
 2. **Saves** them in a SQLite database and groups the jobs that a company publishes in several countries, so each one counts only once.
-3. **Filters** the offers to keep only tech jobs in European countries. 
+3. **Filters** the offers to keep only tech jobs in European countries: the title must contain a tech keyword (like "developer" or "data") and none of the blocked ones (like "sales" or "recruiter"), and the location must match one of the European countries or cities as a whole word, so "UK" does not match "Ukraine".
 4. **Counts** how many offers mention each language and draws a chart for Europe.
 5. **Asks** which country you are interested in and draws the same chart for it, so you can compare both.
 
@@ -90,4 +90,5 @@ python -m pytest
 
 - "Europe" means the 23 countries in `config.json`. Some of them have very few tech offers, or none at all, so their results are not reliable.
 - Greenhouse only gives offers company by company, so the results depend on the 21 companies I chose. In Ireland, 51 of the 74 offers come from just three of them: Toast, MongoDB and Elastic.
-- An offer counts as tech if its title contains certain keywords, so some offers may be missed.
+- An offer counts as tech only by its title, so a few offers may still be misclassified. For example, "sales" removes "Software Engineer - Sales Customer Care", which is a tech job.
+- When a company publishes the same job in several cities, the program joins them into one offer. That offer counts as European if at least one of its locations is in Europe, even if the others are in the United States or Asia, because the company is also hiring for that job in Europe.

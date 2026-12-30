@@ -1,15 +1,23 @@
 import re
 
+def create_language_stats(json_languages):
+    languages = {}
+    for language in json_languages:
+        languages[language]=0
+    return languages
+
 def reset_values(field):
     for f in field:
         field[f]=0
 
-def analyze_demand(offers, languages):
+def analyze_demand(offers, languages, synonyms):
     reset_values(languages)
     for language in languages:
         for offer in offers:
-            if re.search(rf"\b{re.escape(language.lower())}(?!\w)", offer['description'].lower()):
-                languages[language]+=1
+            for sysnonym in synonyms[language]:
+                if re.search(rf"\b{re.escape(sysnonym.lower())}(?!\w)", offer['description'].lower()):
+                    languages[language]+=1
+                    break
 
 def print_ranking(offers, languages):
     print("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")
