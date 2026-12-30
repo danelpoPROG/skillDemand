@@ -29,7 +29,7 @@ def exclude_offers(saved_offers, blocklist, field):
     for offer in saved_offers:
         valid = True
         for keyword in blocklist:
-            if keyword in offer[field].lower():
+            if re.search(rf"\b{re.escape(keyword.lower())}(?!\w)", offer[field].lower()):
                 valid = False
                 break
         if valid: 
