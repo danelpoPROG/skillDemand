@@ -32,6 +32,7 @@ if not ar_offers and not gr_offers:
 
 languages = create_skill_stats(config["languages"])
 tools = create_skill_stats(config["tools"])
+active_days = config["active_days"]
 
 
 os.makedirs(languages_charts_folder, exist_ok=True)
@@ -39,10 +40,10 @@ os.makedirs(tools_charts_folder, exist_ok=True)
 database = create_database(db_path)
 if database: 
     if ar_offers:
-        keep_offers(database, ar_offers)
+        keep_offers(database, ar_offers, "Arbeitnow")
     if gr_offers:
-        keep_offers (database, gr_offers)
-    saved_offers = load_offers(database)
+        keep_offers (database, gr_offers, "Greenhouse")
+    saved_offers = load_offers(database, active_days)
    
     keywords = config["keywords"]
     blocklist = config["blocklist"]

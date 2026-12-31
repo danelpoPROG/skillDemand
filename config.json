@@ -45,5 +45,6 @@
                 "Luxembourg": ["luxembourg"]},
     "companies": ["proton", "scandit", "onrunning", "stripe", "intercom", "mongodb", "toast", "datadog",
                    "elastic", "okta", "gitlab", "twilio", "tines", "flipdish", "squarespace", "learnupon", 
-                   "adyen", "databricks", "imc", "flowtraders", "catawiki"]
+                   "adyen", "databricks", "imc", "flowtraders", "catawiki"],
+    "active_days" : 30
 }
