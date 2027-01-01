@@ -1,5 +1,5 @@
-from src.db import *
-from src.config import *
+from src.db import create_database, keep_offers, load_offers
+from src.config import load_config
 
 def test_keep_load_offers():
     db = create_database(":memory:")

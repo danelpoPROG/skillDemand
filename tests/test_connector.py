@@ -1,5 +1,5 @@
 from unittest.mock import patch
-from src.connector import *
+from src.connector import api_connection
 import requests
 
 def test_api_connection():

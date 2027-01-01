@@ -1,4 +1,4 @@
-from src.stats import *
+from src.stats import create_skill_stats, analyze_demand
 
 def test_analyze_demand():
     offers = [

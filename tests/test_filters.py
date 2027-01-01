@@ -1,4 +1,4 @@
-from src.filters import *
+from src.filters import filter_offers_title, exclude_offers, filter_offers_location
 
 def test_filter_offers_title():
     offers = [
