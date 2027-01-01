@@ -30,5 +30,5 @@ def ar_control_answer(connection):
     except requests.exceptions.JSONDecodeError:
         print("The API did not return a JSON")
         return None
-    print("Unexpected answer from arbeitnow")
+    print("Unexpected answer from Arbeitnow")
     return None

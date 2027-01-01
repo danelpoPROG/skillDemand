@@ -1,4 +1,5 @@
 from src.connector import api_connection
+import requests
 
 
 def gr_fetch_offers(address, timeout, config):
@@ -8,7 +9,9 @@ def gr_fetch_offers(address, timeout, config):
         connection = api_connection(company_address, timeout)
         if not connection:
             continue
-        data = connection.json()
+        data = gr_control_answer(connection)
+        if not data:
+            continue
         for job in data["jobs"]:
             offer = {
                 "slug": f"greenhouse-{job['id']}",
@@ -20,3 +23,16 @@ def gr_fetch_offers(address, timeout, config):
             }
             offers.append(offer)
     return offers
+
+
+def gr_control_answer(connection):
+    try:
+        json = connection.json()
+        if isinstance(json, dict):
+            if "jobs" in json and isinstance(json["jobs"], list):
+                return json
+    except requests.exceptions.JSONDecodeError:
+        print("The API did not return a JSON")
+        return None
+    print("Unexpected answer from Greenhouse")
+    return None
