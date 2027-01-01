@@ -1,8 +1,10 @@
 import sqlite3
 from datetime import date, timedelta
-def create_database(path): 
+
+
+def create_database(path):
     try:
-        database= sqlite3.connect(path)
+        database = sqlite3.connect(path)
         database.row_factory = sqlite3.Row
         database.execute("""
             CREATE TABLE IF NOT EXISTS offers(
@@ -25,7 +27,8 @@ def create_database(path):
         print(f"Database error: {error}")
         return None
 
-def add_missing_columns(database): 
+
+def add_missing_columns(database):
     columns_names = []
     columns_db = database.execute("""PRAGMA table_info(offers)""").fetchall()
     for column in columns_db:
@@ -38,6 +41,7 @@ def add_missing_columns(database):
                 ADD COLUMN {missing_column} TEXT             
             """)
             database.commit()
+
 
 def update_database(database):
     database.execute("""
@@ -53,26 +57,40 @@ def update_database(database):
     database.commit()
 
 
-def keep_offers(database, offers, source):  
+def keep_offers(database, offers, source):
     today = date.today().isoformat()
     for offer in offers:
         database.execute(
             """INSERT INTO offers (slug, title, company_name, location, description, url, source, first_seen, last_seen) 
             VALUES (?,?,?,?,?,?,?,?,?)
             ON CONFLICT(slug) DO UPDATE SET last_seen = excluded.last_seen
-            """ ,
-            (offer["slug"], offer["title"], offer["company_name"], offer["location"], offer["description"], offer["url"], source, today, today)
+            """,
+            (
+                offer["slug"],
+                offer["title"],
+                offer["company_name"],
+                offer["location"],
+                offer["description"],
+                offer["url"],
+                source,
+                today,
+                today,
+            ),
         )
     database.commit()
 
+
 def load_offers(database, active_days):
-    cutoff_date = (date.today()-timedelta(active_days)).isoformat()
-    total_offers = database.execute("""
+    cutoff_date = (date.today() - timedelta(active_days)).isoformat()
+    total_offers = database.execute(
+        """
         SELECT slug, title, company_name,
                GROUP_CONCAT(location, '; ') AS location,
                description, url
         FROM offers
         WHERE last_seen IS NOT NULL and last_seen >= ?
         GROUP BY title, company_name
-    """, (cutoff_date,))
+    """,
+        (cutoff_date,),
+    )
     return total_offers.fetchall()

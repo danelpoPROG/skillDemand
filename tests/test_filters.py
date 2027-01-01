@@ -1,13 +1,14 @@
 from src.filters import filter_offers_title, exclude_offers, filter_offers_location
 
+
 def test_filter_offers_title():
     offers = [
-    {"title": "Backend Developer"},
-    {"title": "Senior DATA Analyst"},
-    {"title": "Senior SALES Manager"},
-    {"title": "Marketing Manager"},
-    {"title": "Data Engineer"},
-    {"title": "Recruiter - Data & AI"},
+        {"title": "Backend Developer"},
+        {"title": "Senior DATA Analyst"},
+        {"title": "Senior SALES Manager"},
+        {"title": "Marketing Manager"},
+        {"title": "Data Engineer"},
+        {"title": "Recruiter - Data & AI"},
     ]
 
     keywords = ["developer", "data", "backend"]
@@ -21,11 +22,12 @@ def test_filter_offers_title():
     assert filtered_offers[1]["title"] == "Senior DATA Analyst"
     assert filtered_offers[2]["title"] == "Data Engineer"
 
+
 def test_filter_offers_location():
     offers = [
-    {"location": "London, UK"},
-    {"location": "Kyiv, Ukraine"},
-    {"location": "Dublin, Ireland"},
+        {"location": "London, UK"},
+        {"location": "Kyiv, Ukraine"},
+        {"location": "Dublin, Ireland"},
     ]
     locations = ["uk", "dublin"]
     filtered_offers = filter_offers_location(offers, locations)

@@ -1,17 +1,42 @@
 from src.db import create_database, keep_offers, load_offers
 from src.config import load_config
 
+
 def test_keep_load_offers():
     db = create_database(":memory:")
     offers = [
-    {"slug": "job-1", "title": "Backend Developer Java", "company_name": "Acme",
-     "location": "Berlin", "description": "Python and SQL", "url": "https://example.com/1"},
-    {"slug": "job-1", "title": "Backend Developer Java", "company_name": "Acme",
-     "location": "Berlin", "description": "Python and SQL", "url": "https://example.com/1"},
-    {"slug": "job-2", "title": "Backend Developer Java", "company_name": "Acme",
-     "location": "Munich", "description": "Python and SQL", "url": "https://example.com/2"},
-    {"slug": "job-3", "title": "Data Analyst", "company_name": "Globex",
-     "location": "Dublin", "description": "SQL", "url": "https://example.com/3"},
+        {
+            "slug": "job-1",
+            "title": "Backend Developer Java",
+            "company_name": "Acme",
+            "location": "Berlin",
+            "description": "Python and SQL",
+            "url": "https://example.com/1",
+        },
+        {
+            "slug": "job-1",
+            "title": "Backend Developer Java",
+            "company_name": "Acme",
+            "location": "Berlin",
+            "description": "Python and SQL",
+            "url": "https://example.com/1",
+        },
+        {
+            "slug": "job-2",
+            "title": "Backend Developer Java",
+            "company_name": "Acme",
+            "location": "Munich",
+            "description": "Python and SQL",
+            "url": "https://example.com/2",
+        },
+        {
+            "slug": "job-3",
+            "title": "Data Analyst",
+            "company_name": "Globex",
+            "location": "Dublin",
+            "description": "SQL",
+            "url": "https://example.com/3",
+        },
     ]
     keep_offers(db, offers, "test")
     config = load_config("config.json")
