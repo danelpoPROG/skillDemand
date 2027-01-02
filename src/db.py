@@ -20,7 +20,7 @@ def create_database(path):
             )
         """)
         add_missing_columns(database)
-        update_database(database)
+        fill_missing_sources(database)
         database.commit()
         return database
     except sqlite3.OperationalError as error:
@@ -33,17 +33,17 @@ def add_missing_columns(database):
     columns_db = database.execute("""PRAGMA table_info(offers)""").fetchall()
     for column in columns_db:
         columns_names.append(column["name"])
-    missing_columns = ["source", "first_seen", "last_seen"]
-    for missing_column in missing_columns:
-        if missing_column not in columns_names:
+    new_columns = ["source", "first_seen", "last_seen"]
+    for new_column in new_columns:
+        if new_column not in columns_names:
             database.execute(f"""
                 ALTER TABLE offers 
-                ADD COLUMN {missing_column} TEXT             
+                ADD COLUMN {new_column} TEXT             
             """)
             database.commit()
 
 
-def update_database(database):
+def fill_missing_sources(database):
     database.execute("""
         UPDATE offers
         set source = 'Greenhouse'
@@ -81,14 +81,14 @@ def keep_offers(database, offers, source):
 
 
 def load_offers(database, active_days):
-    cutoff_date = (date.today() - timedelta(active_days)).isoformat()
+    cutoff_date = (date.today() - timedelta(days=active_days)).isoformat()
     total_offers = database.execute(
         """
         SELECT slug, title, company_name,
                GROUP_CONCAT(location, '; ') AS location,
                description, url
         FROM offers
-        WHERE last_seen IS NOT NULL and last_seen >= ?
+        WHERE last_seen >= ?
         GROUP BY title, company_name
     """,
         (cutoff_date,),
