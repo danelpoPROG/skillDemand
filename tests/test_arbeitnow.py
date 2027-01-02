@@ -3,6 +3,7 @@ from unittest.mock import MagicMock
 from src.arbeitnow import ar_fetch_offers
 import requests
 
+
 def test_ar_api_down():
     with patch("src.arbeitnow.api_connection") as fake_get:
         fake_get.return_value = None
@@ -37,6 +38,7 @@ def test_ar_several_pages():
         assert result == [{"slug": "a"}, {"slug": "b"}, {"slug": "c"}]
         assert fake_get.call_count == 2
 
+
 def test_ar_incorrect_answer():
     page_1 = MagicMock()
     page_1.json.return_value = {
@@ -44,7 +46,9 @@ def test_ar_incorrect_answer():
         "links": {"next": "https://example.com/page2"},
     }
     page_2 = MagicMock()
-    page_2.json.side_effect = requests.exceptions.JSONDecodeError("Expecting value", "<html>", 0)
+    page_2.json.side_effect = requests.exceptions.JSONDecodeError(
+        "Expecting value", "<html>", 0
+    )
     with patch("src.arbeitnow.api_connection") as fake_get:
         fake_get.side_effect = [page_1, page_2]
         result = ar_fetch_offers("https://www.arbeitnow.com/api/job-board-api", 10, 5)
