@@ -3,7 +3,7 @@
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-database-003B57?logo=sqlite&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
-![pytest](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)
+[![Tests](https://github.com/danelpoPROG/skillDemand/actions/workflows/tests.yml/badge.svg)](https://github.com/danelpoPROG/skillDemand/actions/workflows/tests.yml)
 
 A Python program that collects real job offers and shows which programming languages and tools tech companies in Europe are asking for.
 
