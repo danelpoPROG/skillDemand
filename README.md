@@ -160,6 +160,7 @@ src/charts.py        draws the charts
 src/menu.py          asks for the country
 src/config.py        reads config.json
 tests/               automatic checks with pytest
+.github/workflows/   runs the tests on GitHub after every push
 docs/                charts shown in this README
 ```
 
@@ -172,6 +173,7 @@ The tests check the parts of the code that could break without anyone noticing. 
 - `filter_offers_location`: "UK" finds "London, UK" but not "Kyiv, Ukraine".
 - `keep_offers` and `load_offers`: a repeated offer is saved only once, the same job in two cities becomes one offer with both locations, and an offer not seen in the last 30 days is left out. They use a temporary SQLite database in memory.
 - `api_connection`: it returns the response with code 200, and `None` with 404, 429, 500, any other code, a timeout or a connection error. `requests.get` is replaced by a mock, so no real requests are made.
+- `ar_fetch_offers` and `gr_fetch_offers`: they return an empty list when the API is down and translate each Greenhouse offer to the columns of the database. Arbeitnow reads one or several pages and stops at a page that does not answer with valid JSON, keeping the pages before it. Greenhouse skips a company that is down or does not answer with valid JSON and keeps the rest. `api_connection` is replaced by a mock.
 
 To run them, with the environment activated:
 
@@ -179,6 +181,8 @@ To run them, with the environment activated:
 pip install pytest
 python -m pytest
 ```
+
+The tests also run on GitHub after every push with GitHub Actions ([`.github/workflows/tests.yml`](.github/workflows/tests.yml)). The badge at the top of this page shows the result of the last run.
 
 ## LIMITATIONS
 
